@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analyzer | QSkill</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">SA</div>
+            <h1>Sentiment Analyzer</h1>
+            <p>Understand the emotion behind your words.</p>
+        </header>
+
+        <main class="card">
+            <h2>Analyze Your Text</h2>
+            <p class="subtitle">
+                Enter a sentence below to discover its sentiment.
+            </p>
+
+            <form method="POST">
+                <textarea
+                    name="text"
+                    placeholder="Example: I really love this product!"
+                    required>{{ user_text }}</textarea>
+
+                <button type="submit">Analyze Sentiment →</button>
+            </form>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            {% if result %}
+                <div class="result">
+                    <h2>Analysis Result</h2>
+
+                    <div class="sentiment {{ result.sentiment|lower }}">
+                        {{ result.sentiment }}
+                    </div>
+
+                    <div class="scores">
+                        <div class="score-box">
+                            <span>Polarity</span>
+                            <strong>{{ result.polarity }}</strong>
+                        </div>
+
+                        <div class="score-box">
+                            <span>Subjectivity</span>
+                            <strong>{{ result.subjectivity }}</strong>
+                        </div>
+                    </div>
+
+                    <p class="explanation">
+                        Polarity ranges from -1 (negative) to +1 (positive).
+                        Subjectivity ranges from 0 (objective) to 1 (subjective).
+                    </p>
+                </div>
+            {% endif %}
+        </main>
+
+        <footer>
+            <p>QSkill Python Development Internship | Task 3</p>
+            <p>Powered by Python, Flask and TextBlob</p>
+        </footer>
+    </div>
+
+</body>
+</html>

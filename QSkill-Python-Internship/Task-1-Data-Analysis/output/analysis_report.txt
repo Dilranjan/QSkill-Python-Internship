@@ -1,0 +1,27 @@
+
+QSKILL PYTHON INTERNSHIP
+SALES DATA ANALYSIS REPORT
+
+1. Total number of orders: 20
+
+2. Total sales: Rs. 313,500.00
+
+3. Total profit: Rs. 49,650.00
+
+4. Average sales per order: Rs. 15,675.00
+
+5. Average profit per order: Rs. 2,482.50
+
+6. Best performing category: Electronics
+
+7. Highest selling product: Laptop
+
+OBSERVATIONS:
+
+- The Electronics category has the highest total sales.
+- The product Laptop has the highest individual sales.
+- Sales and profit generally show a positive relationship.
+- The correlation heatmap helps identify relationships
+  between numerical variables.
+- These findings can help businesses understand sales
+  performance and improve decisions.
